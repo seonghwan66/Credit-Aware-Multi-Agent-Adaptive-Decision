@@ -1,0 +1,64 @@
+[
+    {
+        "question": "A 67-year-old man with transitional cell carcinoma of the bladder comes to the physician because of a 2-day history of ringing sensation in his ear. He received this first course of neoadjuvant chemotherapy 1 week ago. Pure tone audiometry shows a sensorineural hearing loss of 45 dB. The expected beneficial effect of the drug that caused this patient's symptoms is most likely due to which of the following actions? Options: (D) Generation of free radicals (C) Hyperstabilization of microtubules (A) Inhibition of thymidine synthesis (E) Cross-linking of DNA (B) Inhibition of proteasome",
+        "label": "E",
+        "answer": "Cross-linking of DNA",
+        "options": {
+            "A": "Inhibition of thymidine synthesis",
+            "B": "Inhibition of proteasome",
+            "C": "Hyperstabilization of microtubules",
+            "D": "Generation of free radicals",
+            "E": "Cross-linking of DNA"
+        },
+        "response": {
+            "majority": {
+                "0.0": "To determine the final answer based on the majority vote from the opinions provided by the medical experts, we can summarize their responses as follows:\n\n1. **Medical Oncologist**: (C) Hyperstabilization of microtubules\n2. **Audiologist**: (C) Hyperstabilization of microtubules\n3. **Clinical Pharmacologist**: (E) Cross-linking of DNA\n4. **ENT Specialist**: (C) Hyperstabilization of microtubules\n5. **Clinical Researcher**: (C) Hyperstabilization of microtubules\n\nNow, let's count the votes for each option:\n\n- **(C) Hyperstabilization of microtubules**: 4 votes (Medical Oncologist, Audiologist, ENT Specialist, Clinical Researcher)\n- **(E) Cross-linking of DNA**: 1 vote (Clinical Pharmacologist)\n- Other options (A, B, D): 0 votes\n\nBased on the majority vote, the final answer is:\n\nAnswer: (C) Hyperstabilization of microtubules"
+            }
+        },
+        "difficulty": "intermediate",
+        "api_calls": 87,
+        "convergence_time_s": 197.32938382899738,
+        "agent_count": 5,
+        "opinion_exchanges": 20
+    },
+    {
+        "question": "Two weeks after undergoing an emergency cardiac catherization with stenting for unstable angina pectoris, a 61-year-old man has decreased urinary output and malaise. He has type 2 diabetes mellitus and osteoarthritis of the hips. Prior to admission, his medications were insulin and naproxen. He was also started on aspirin, clopidogrel, and metoprolol after the coronary intervention. His temperature is 38\u00b0C (100.4\u00b0F), pulse is 93/min, and blood pressure is 125/85 mm Hg. Examination shows mottled, reticulated purplish discoloration of the feet. Laboratory studies show:\nHemoglobin count 14 g/dL\nLeukocyte count 16,400/mm3\nSegmented neutrophils 56%\nEosinophils 11%\nLymphocytes 31%\nMonocytes 2%\nPlatelet count 260,000/mm3\nErythrocyte sedimentation rate 68 mm/h\nSerum\nUrea nitrogen 25 mg/dL\nCreatinine 4.2 mg/dL\nRenal biopsy shows intravascular spindle-shaped vacuoles. Which of the following is the most likely cause of this patient's symptoms?\" Options: (E) Polyarteritis nodosa (A) Renal papillary necrosis (D) Eosinophilic granulomatosis with polyangiitis (B) Allergic interstitial nephritis (C) Cholesterol embolization",
+        "label": "C",
+        "answer": "Cholesterol embolization",
+        "options": {
+            "A": "Renal papillary necrosis",
+            "B": "Allergic interstitial nephritis",
+            "C": "Cholesterol embolization",
+            "D": "Eosinophilic granulomatosis with polyangiitis",
+            "E": "Polyarteritis nodosa"
+        },
+        "response": {
+            "0.0": "Based on the information provided, the clinical presentation and laboratory findings strongly support the diagnosis of **cholesterol embolization syndrome**. Here\u2019s a detailed breakdown of the rationale:\n\n1. **Recent Cardiac Catheterization**: The patient underwent a cardiac catheterization, which is a known risk factor for cholesterol embolization, especially in patients with atherosclerotic disease. This procedure can dislodge cholesterol crystals from atherosclerotic plaques, leading to embolization.\n\n2. **Clinical Symptoms**: The patient presents with decreased urinary output and malaise, which are indicative of renal impairment. The mottled, reticulated purplish discoloration of the feet suggests peripheral embolization, which is consistent with cholesterol crystals occluding small vessels.\n\n3. **Laboratory Findings**:\n   - **Eosinophilia (11%)**: Eosinophilia can be associated with cholesterol embolization, as it reflects an inflammatory response to the emboli.\n   - **Elevated Creatinine (4.2 mg/dL)**: This indicates significant renal impairment, which aligns with the effects of cholesterol embolization on renal vasculature.\n   - **Histological Findings**: The renal biopsy showing intravascular spindle-shaped vacuoles is characteristic of cholesterol embolization syndrome.\n\n4. **Differential Diagnosis**: \n   - **Polyarteritis nodosa** and **eosinophilic granulomatosis with polyangiitis** are less likely given the specific findings and the recent procedure.\n   - **Renal papillary necrosis** and **allergic interstitial nephritis** do not typically present with the specific combination of symptoms and laboratory findings seen in this patient.\n\nGiven all the evidence, the most likely cause of this patient's symptoms is indeed **(C) Cholesterol embolization**. This diagnosis is supported by the recent cardiac intervention, the clinical presentation, and the laboratory and histological findings."
+        },
+        "difficulty": "advanced",
+        "api_calls": 8,
+        "convergence_time_s": 239.50612367500435,
+        "agent_count": 9,
+        "opinion_exchanges": 4
+    },
+    {
+        "question": "A 39-year-old woman is brought to the emergency department because of fevers, chills, and left lower quadrant pain. Her temperature is 39.1\u00b0C (102.3\u00b0F), pulse is 126/min, respirations are 28/min, and blood pressure is 80/50 mm Hg. There is blood oozing around the site of a peripheral intravenous line. Pelvic examination shows mucopurulent discharge from the cervical os and left adnexal tenderness. Laboratory studies show:\nPlatelet count 14,200/mm3\nFibrinogen 83 mg/mL (N = 200\u2013430 mg/dL)\nD-dimer 965 ng/mL (N < 500 ng/mL)\nWhen phenol is applied to a sample of the patient's blood at 90\u00b0C, a phosphorylated N-acetylglucosamine dimer with 6 fatty acids attached to a polysaccharide side chain is identified. A blood culture is most likely to show which of the following?\" Options: (A) Coagulase-positive, gram-positive cocci forming mauve-colored colonies on methicillin-containing agar (B) Encapsulated, gram-negative coccobacilli forming grey-colored colonies on charcoal blood agar (C) Spore-forming, gram-positive bacilli forming yellow colonies on casein agar (E) Gamma-hemolytic, gram-positive cocci forming green colonies on vancomycin agar (D) Lactose-fermenting, gram-negative rods forming pink colonies on MacConkey agar",
+        "label": "D",
+        "answer": "Lactose-fermenting, gram-negative rods forming pink colonies on MacConkey agar",
+        "options": {
+            "A": "Coagulase-positive, gram-positive cocci forming mauve-colored colonies on methicillin-containing agar",
+            "B": "Encapsulated, gram-negative coccobacilli forming grey-colored colonies on charcoal blood agar",
+            "C": "Spore-forming, gram-positive bacilli forming yellow colonies on casein agar",
+            "D": "Lactose-fermenting, gram-negative rods forming pink colonies on MacConkey agar",
+            "E": "Gamma-hemolytic, gram-positive cocci forming green colonies on vancomycin agar"
+        },
+        "response": {
+            "0.0": "Based on the clinical presentation and laboratory findings provided, the patient exhibits signs of a severe infection, likely with a focus in the pelvic region, given the left lower quadrant pain and mucopurulent discharge from the cervical os. The laboratory results indicate thrombocytopenia (very low platelet count), low fibrinogen, and elevated D-dimer, which suggest a possible disseminated intravascular coagulation (DIC) process, often associated with severe infections.\n\nThe blood culture findings suggest the presence of **Staphylococcus aureus**, which is a coagulase-positive, gram-positive cocci. This organism is known to cause severe infections, including sepsis, and can be associated with skin and soft tissue infections, particularly in the context of intravenous lines, as indicated by the oozing around the IV site.\n\nGiven the options provided, the most likely organism to be identified in the blood culture for this patient is:\n\n**(A) Coagulase-positive, gram-positive cocci forming mauve-colored colonies on methicillin-containing agar.**\n\nThis aligns with the clinical picture of a systemic infection, and Staphylococcus aureus is a common pathogen in such scenarios, especially in the presence of risk factors like intravenous lines. \n\nIn summary, the final decision is that the blood culture is most likely to show **Staphylococcus aureus** (Option A)."
+        },
+        "difficulty": "advanced",
+        "api_calls": 8,
+        "convergence_time_s": 226.75063715800206,
+        "agent_count": 9,
+        "opinion_exchanges": 4
+    }
+]
