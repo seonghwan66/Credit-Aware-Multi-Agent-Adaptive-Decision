@@ -283,6 +283,113 @@ def print_parse_stats():
         
         return parsed_info
     """
+# ==== [COCOA helpers] =========================================================
+from typing import List, Dict, Any
+
+def _extract_json_block(s: str) -> str:
+    """응답 문자열에서 첫 번째 JSON 블록만 안전하게 추출."""
+    if not s:
+        return ""
+    start = s.find("{")
+    end = s.rfind("}")
+    return s[start:end+1] if start != -1 and end != -1 and end > start else s
+
+def _safe_json_loads(s: str):
+    """JSON 파싱 with 예외 억제."""
+    try:
+        return json.loads(s), None
+    except Exception as e:
+        return None, e
+
+def collect_round_utterances(interaction_log: Dict[str, Any],
+                             round_name: str,
+                             medical_agents: List[Any]) -> List[Dict[str, Any]]:
+    """
+    한 라운드에서 각 에이전트가 남긴 발언(타겟별 발언들을 묶어서) 리스트로 수집.
+    - 반환: [{agent_index, agent_role, text}, ...]
+    """
+    num_agents = len(medical_agents)
+    utterances = []
+    # Turn 사전 순회
+    for i in range(1, num_agents+1):
+        buf = []
+        # 각 Turn에 대해 i가 소스인 모든 발언 모으기
+        for turn_name, turn_payload in interaction_log.get(round_name, {}).items():
+            out_map = turn_payload.get(f"Turn {turn_name.split()[-1]}", None)
+            # 위처럼 중첩을 깨는 경우가 있어 명시 접근 (기존 구조 유지)
+        # 기존 구조에 맞춰 다시 접근
+        for turn_name, turn_payload in interaction_log.get(round_name, {}).items():
+            out_map = turn_payload.get(f"Agent {i}", {})
+            if out_map:
+                for j in range(1, num_agents+1):
+                    msg = out_map.get(f"Agent {j}")
+                    if msg:
+                        buf.append(str(msg))
+        if buf:
+            utterances.append({
+                "agent_index": i,
+                "agent_role": medical_agents[i-1].role,
+                "text": "\n".join(buf).strip()
+            })
+    return utterances
+
+def make_cocoa_prompt(question: str,
+                      round_index: int,
+                      utterances: List[Dict[str, Any]],
+                      top_k: int = 3) -> str:
+    """
+    COCOA 셀렉터에게 줄 프롬프트 구성: 제거되면 정답 수렴 가능성이 줄어드는 발언 상위 K개.
+    """
+    lines = []
+    for u in utterances:
+        lines.append(f"[Agent {u['agent_index']} | {u['agent_role']}] {u['text']}")
+    joined = "\n".join(lines) if lines else "(no utterances)"
+    return (
+        "You are an expert evaluator. Consider the following group discussion utterances.\n"
+        "Task: Pick the top {K} utterances whose removal would most reduce the probability of reaching the correct final diagnosis/answer.\n"
+        "Return STRICT JSON only, no prose. Schema:\n"
+        "{\"top_k\": [{\"agent_index\": int, \"agent_role\": str, \"reason\": str, \"score\": float}], \"notes\": str}\n"
+        "Constraints:\n"
+        "- score in [0,1], higher means more crucial.\n"
+        "- Keep top_k length <= {K}.\n\n"
+        f"Question: {question}\n"
+        f"Round: {round_index}\n\n"
+        f"Utterances:\n{joined}\n"
+    ).replace("{K}", str(top_k))
+
+def parse_cocoa_result(cocoa_text: str,
+                       utterances: List[Dict[str, Any]],
+                       top_k: int = 3) -> List[Dict[str, Any]]:
+    """
+    COCOA 결과(JSON)를 파싱. 실패하면 폴백으로 '길이 상위 K개' 발언을 선택.
+    - 반환: [{agent_index, agent_role, score, reason}, ...]
+    """
+    blob = _extract_json_block(cocoa_text or "")
+    data, err = _safe_json_loads(blob)
+    if not data or "top_k" not in data:
+        # 폴백: 텍스트 길이 기준 상위 K
+        fallback = sorted(utterances, key=lambda x: len(x["text"]), reverse=True)[:top_k]
+        return [
+            {
+                "agent_index": u["agent_index"],
+                "agent_role": u["agent_role"],
+                "score": 1.0,
+                "reason": "fallback:longest-utterance"
+            } for u in fallback
+        ]
+    top = []
+    for item in (data.get("top_k") or [])[:top_k]:
+        ai = int(item.get("agent_index", 0))
+        role = item.get("agent_role") or next((u["agent_role"] for u in utterances if u["agent_index"] == ai), None)
+        score = float(item.get("score", 1.0))
+        top.append({
+            "agent_index": ai,
+            "agent_role": role,
+            "score": score,
+            "reason": item.get("reason", "")
+        })
+    return top
+# ============================================================================ 
 
 # 모델 초기화
 def setup_model(model_name):
@@ -468,9 +575,13 @@ def process_intermediate_query(question, examplers, model, args):
 
     agent_list = ""
     for i, agent in enumerate(agents_data):
-        agent_role = agent[0].split('-')[0].split('.')[1].strip().lower()
-        description = agent[0].split('-')[1].strip().lower()
-        agent_list += f"Agent {i+1}: {agent_role} - {description}\n"
+        try:
+            agent_role = agent[0].split('-')[0].split('.')[1].strip().lower()
+            description = agent[0].split('-')[1].strip().lower()
+            agent_list += f"Agent {i+1}: {agent_role} - {description}\n"
+        except Exception as e:
+            print(f"\n\n[WARN] skipped malformed agent line at index {i}: {agent} ({e})\n\n") # 형식이 안 맞으면 스킵, 디버깅용 로그
+            continue
 
     agent_dict = {}
     medical_agents = []
@@ -527,6 +638,7 @@ def process_intermediate_query(question, examplers, model, args):
     num_rounds = 5
     num_turns = 5
     num_agents = len(medical_agents)
+    agent_count = len(medical_agents)
 
     interaction_log = {
         f'Round {round_num}': {
@@ -556,6 +668,10 @@ def process_intermediate_query(question, examplers, model, args):
         round_opinions[1][k.lower()] = opinion
 
     final_answer = None
+    
+    cocoa_scores = {i+1: 0.0 for i in range(num_agents)} # agent_index 누적 점수
+    cocoa_top_by_round = {} # "Round n" 선정 항목들
+    
     for n in range(1, num_rounds+1):
         print(f"== Round {n} ==")
         round_name = f"Round {n}"
@@ -627,6 +743,40 @@ def process_intermediate_query(question, examplers, model, args):
             if num_yes == 0:
                 break
         
+        # === COCOA: 이 라운드에서 중요 발언 상위 K 추출 ===
+        utterances = collect_round_utterances(interaction_log, round_name, medical_agents)
+        if utterances:  # 아무 발언도 없으면 스킵
+            cocoa_selector = Agent(
+                instruction="You are a rigorous evaluator who identifies crucial utterances.",
+                role="cocoa-evaluator",
+                model_info=model
+            )
+            cocoa_selector.chat("You are a rigorous evaluator who identifies crucial utterances.")
+            api_calls += 1
+
+            cocoa_prompt = make_cocoa_prompt(question, n, utterances, top_k=3)
+            cocoa_raw = cocoa_selector.chat(cocoa_prompt)
+            api_calls += 1
+
+            cocoa_top = parse_cocoa_result(cocoa_raw, utterances, top_k=3)
+            cocoa_top_by_round[round_name] = cocoa_top
+
+            # 점수 누적(라운드별 중요 발언자 보상)
+            for item in cocoa_top:
+                idx = int(item.get("agent_index", 0))
+                sc = float(item.get("score", 1.0))
+                if idx in cocoa_scores:
+                    cocoa_scores[idx] += sc
+
+            # (선택) 콘솔 로그로 보여주기
+            print(f"[COCOA] {round_name} top picks:", cocoa_top)
+        
+        metrics = collect_metrics(start_time, api_calls, agent_count, opinion_exchanges)
+        metrics.update({
+            "cocoa_scores": cocoa_scores,               # {agent_index: 누적 점수}
+            "cocoa_top_by_round": cocoa_top_by_round,   # "Round n": [{agent_index, agent_role, score, reason}, ...]
+        })
+
         if num_yes == 0:
             break
 
@@ -698,8 +848,6 @@ def process_intermediate_query(question, examplers, model, args):
     print(f"{emoji} moderator's final decision (by majority vote):", _decision)
     print()
 
-    agent_count = len(medical_agents)
-    
     for r in range(1, num_rounds+1):
         for t in range(1, num_turns+1):
             for i in range(1, num_agents+1):
