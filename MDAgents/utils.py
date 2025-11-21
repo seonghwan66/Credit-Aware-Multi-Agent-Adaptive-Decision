@@ -288,18 +288,19 @@ from typing import List, Dict, Any
 
 def _extract_json_block(s: str) -> str:
     """응답 문자열에서 첫 번째 JSON 블록만 안전하게 추출."""
-    if not s:
+    if not s: # 입력 문자열이 비어있으면 빈 문자열 반환
         return ""
-    start = s.find("{")
-    end = s.rfind("}")
+    start = s.find("{") # '{' 첫 위치 찾기
+    end = s.rfind("}") # '}' 마지막 위치 찾기
     return s[start:end+1] if start != -1 and end != -1 and end > start else s
+    # 시작과 끝이 올바르면 json 블록만 잘라서 반환, 아니면 원문 반환
 
 def _safe_json_loads(s: str):
     """JSON 파싱 with 예외 억제."""
     try:
-        return json.loads(s), None
-    except Exception as e:
-        return None, e
+        return json.loads(s), None # 정상 파싱되면 (데이터, 에러 없음) 반환
+    except Exception as e: # 파싱 실패 시
+        return None, e # (None, 예외객체) 반환
 
 def collect_round_utterances(interaction_log: Dict[str, Any],
                              round_name: str,
@@ -308,43 +309,48 @@ def collect_round_utterances(interaction_log: Dict[str, Any],
     한 라운드에서 각 에이전트가 남긴 발언(타겟별 발언들을 묶어서) 리스트로 수집.
     - 반환: [{agent_index, agent_role, text}, ...]
     """
-    num_agents = len(medical_agents)
-    utterances = []
+    num_agents = len(medical_agents) # 참여한 에이전트 수
+    utterances = [] # 최종 결과 저장 리스트
     # Turn 사전 순회
-    for i in range(1, num_agents+1):
-        buf = []
+    for i in range(1, num_agents+1): # 에이전트 인덱스 1~n까지 반복
+        buf = [] # 현재 에이전트의 발언들을 임시 저장할 버퍼
+        
         # 각 Turn에 대해 i가 소스인 모든 발언 모으기
         for turn_name, turn_payload in interaction_log.get(round_name, {}).items():
             out_map = turn_payload.get(f"Turn {turn_name.split()[-1]}", None)
-            # 위처럼 중첩을 깨는 경우가 있어 명시 접근 (기존 구조 유지)
+            # 구조 호환성을 위해 접근만 하고 실제 사용은 하지 않음
+            
         # 기존 구조에 맞춰 다시 접근
         for turn_name, turn_payload in interaction_log.get(round_name, {}).items():
-            out_map = turn_payload.get(f"Agent {i}", {})
+            out_map = turn_payload.get(f"Agent {i}", {}) # 현재 Agent i의 발언 기록 가져오기
             if out_map:
-                for j in range(1, num_agents+1):
-                    msg = out_map.get(f"Agent {j}")
-                    if msg:
+                for j in range(1, num_agents+1): # 대상 에이전트 1~n 순회
+                    msg = out_map.get(f"Agent {j}") # Agent i -> Agent j 발언 가져오기
+                    if msg: # 발언이 존재하면 buf에 추가
                         buf.append(str(msg))
-        if buf:
-            utterances.append({
+        if buf: # 발언이 존재하면
+            utterances.append({ # 에이전트 발언 기록으로 정리
                 "agent_index": i,
                 "agent_role": medical_agents[i-1].role,
                 "text": "\n".join(buf).strip()
             })
-    return utterances
+            
+    return utterances # 전체 라운드에서 수집된 발언 리스트 반환
 
-def make_cocoa_prompt(question: str,
-                      round_index: int,
-                      utterances: List[Dict[str, Any]],
-                      top_k: int = 3) -> str:
+def make_cocoa_prompt(question: str, round_index: int, utterances: List[Dict[str, Any]], top_k: int = 3) -> str:
     """
     COCOA 셀렉터에게 줄 프롬프트 구성: 제거되면 정답 수렴 가능성이 줄어드는 발언 상위 K개.
     """
-    lines = []
-    for u in utterances:
+    
+    lines = [] # 발언들을 포맷하여 담을 리스트
+    for u in utterances: # 모든 발언 순회
         lines.append(f"[Agent {u['agent_index']} | {u['agent_role']}] {u['text']}")
+        # 각 발언을 "에이전트 번호 | 역할: 발언 내용" 형식으로 변환
+        
     joined = "\n".join(lines) if lines else "(no utterances)"
-    return (
+    # 발언 있으면 줄바꿈으로 합치고, 없으면 "(no utterances)" 표시
+    
+    return ( # LLM에 줄 프롬프트 생성
         "You are an expert evaluator. Consider the following group discussion utterances.\n"
         "Task: Pick the top {K} utterances whose removal would most reduce the probability of reaching the correct final diagnosis/answer.\n"
         "Return STRICT JSON only, no prose. Schema:\n"
@@ -356,6 +362,7 @@ def make_cocoa_prompt(question: str,
         f"Round: {round_index}\n\n"
         f"Utterances:\n{joined}\n"
     ).replace("{K}", str(top_k))
+    # {K} 부분을 실제 top_k 값으로 대체하여 최종 문자열 반환
 
 def parse_cocoa_result(cocoa_text: str,
                        utterances: List[Dict[str, Any]],
@@ -364,31 +371,42 @@ def parse_cocoa_result(cocoa_text: str,
     COCOA 결과(JSON)를 파싱. 실패하면 폴백으로 '길이 상위 K개' 발언을 선택.
     - 반환: [{agent_index, agent_role, score, reason}, ...]
     """
-    blob = _extract_json_block(cocoa_text or "")
-    data, err = _safe_json_loads(blob)
-    if not data or "top_k" not in data:
+    
+    blob = _extract_json_block(cocoa_text or "") # 응답에서 json 블록만 추출
+    data, err = _safe_json_loads(blob) # 안전하게 json 파싱 시도
+    if not data or "top_k" not in data: # 파싱 실패하거나 top_k 키 없음
         # 폴백: 텍스트 길이 기준 상위 K
         fallback = sorted(utterances, key=lambda x: len(x["text"]), reverse=True)[:top_k]
-        return [
+        return [ # 길이가 긴 발언 K개를 강제로 중요 발언으로 선택
             {
-                "agent_index": u["agent_index"],
-                "agent_role": u["agent_role"],
-                "score": 1.0,
-                "reason": "fallback:longest-utterance"
+                "agent_index": u["agent_index"], # 에이전트 번호 
+                "agent_role": u["agent_role"], # 에이전트 역할
+                "score": 1.0, # 점수 1.0 고정
+                "reason": "fallback:longest-utterance" # 이유: 폴백임을 명시
             } for u in fallback
         ]
-    top = []
-    for item in (data.get("top_k") or [])[:top_k]:
-        ai = int(item.get("agent_index", 0))
+        
+    top = [] # 파싱 성공 시 여기서 결과 정리
+    for item in (data.get("top_k") or [])[:top_k]: # json 안에서 top_k 항목 순회
+        ai = int(item.get("agent_index", 0)) # 에이전트 번호
         role = item.get("agent_role") or next((u["agent_role"] for u in utterances if u["agent_index"] == ai), None)
-        score = float(item.get("score", 1.0))
-        top.append({
+        # json에 role이 없으면 utterances에서 찾기
+        score = float(item.get("score", 1.0)) # 점수 (없으면 1.0)
+        top.append({ # 결과 리스트에 추가
             "agent_index": ai,
             "agent_role": role,
             "score": score,
-            "reason": item.get("reason", "")
+            "reason": item.get("reason", "") # 이유 (없으면 빈 문자열)
         })
-    return top
+    return top # 최종 Top-K 리스트 반환
+
+def summarize_round_scores(cocoa_round_data, num_agents):
+    round_scores = {idx: 0.0 for idx in range(1, num_agents+1)}
+    for item in cocoa_round_data:
+        ai = int(item["agent_index"])
+        sc = float(item["score"])
+        round_scores[ai] += sc
+    return round_scores
 # ============================================================================ 
 
 # 모델 초기화
@@ -659,7 +677,7 @@ def process_intermediate_query(question, examplers, model, args):
     initial_report = ""
     for k, v in agent_dict.items():
         opinion = v.chat(
-            f"Given the examplers, please return your answer to the medical query among the option provided.\n\n{fewshot_examplers}\n\n"
+            f"Given the examplers, please return your answer to the medical query among the -option provided.\n\n{fewshot_examplers}\n\n"
             f"Question: {question}\n\nYour answer should be like below format.\n\nAnswer: "
         )
         api_calls += 1
@@ -669,25 +687,25 @@ def process_intermediate_query(question, examplers, model, args):
 
     final_answer = None
     
-    cocoa_scores = {i+1: 0.0 for i in range(num_agents)} # agent_index 누적 점수
-    cocoa_top_by_round = {} # "Round n" 선정 항목들
+    total_cocoa_scores = {i+1: 0.0 for i in range(num_agents)} # agent_index 누적 점수
+    round_top_utterances = {} # "Round n" 선정 항목들
     
     for n in range(1, num_rounds+1):
         print(f"== Round {n} ==")
         round_name = f"Round {n}"
-        agent_rs = Agent(
+        round_summarizer = Agent(
             instruction="You are a medical assistant who excels at summarizing and synthesizing based on multiple experts from various domain experts.",
             role="medical assistant",
             model_info=model
         )
-        agent_rs.chat(
+        round_summarizer.chat(
             "You are a medical assistant who excels at summarizing and synthesizing based on multiple experts from various domain experts."
         )
         api_calls += 1
         
         assessment = "".join(f"({k.lower()}): {v}\n" for k, v in round_opinions[n].items())
 
-        report = agent_rs.chat(
+        report = round_summarizer.chat(
             "Here are some reports from different medical domain experts.\n\n"
             f"{assessment}\n\n"
             "You need to complete the following steps\n"
@@ -701,6 +719,7 @@ def process_intermediate_query(question, examplers, model, args):
         
         num_yes = 0
         for turn_num in range(num_turns):
+            num_yes = 0
             turn_name = f"Turn {turn_num + 1}"
             print(f"|_{turn_name}")
 
@@ -710,13 +729,13 @@ def process_intermediate_query(question, examplers, model, args):
                     for _k, _v in interaction_log[round_name][turn_name].items()
                 )
                 
-                participate = v.chat(
+                participation_decision = v.chat(
                     "Given the opinions from other medical experts in your team, please indicate whether you want to talk to any expert (yes/no)\n\n"
                     "Opinions:\n{}".format(assessment if n == 1 else all_comments)
                 )
                 api_calls += 1
                 
-                if 'yes' in participate.lower().strip():                
+                if 'yes' in participation_decision.lower().strip():                
                     chosen_expert = v.chat(
                         "Enter the number of the expert you want to talk to:\n"
                         f"{agent_list}\n"
@@ -743,54 +762,58 @@ def process_intermediate_query(question, examplers, model, args):
             if num_yes == 0:
                 break
         
-        # === COCOA: 이 라운드에서 중요 발언 상위 K 추출 ===
-        utterances = collect_round_utterances(interaction_log, round_name, medical_agents)
-        if utterances:  # 아무 발언도 없으면 스킵
-            cocoa_selector = Agent(
-                instruction="You are a rigorous evaluator who identifies crucial utterances.",
-                role="cocoa-evaluator",
-                model_info=model
-            )
-            cocoa_selector.chat("You are a rigorous evaluator who identifies crucial utterances.")
-            api_calls += 1
+            # === COCOA: 이 라운드에서 중요 발언 상위 K 추출 ===
+            utterances = collect_round_utterances(interaction_log, round_name, medical_agents) # 현재 라운드의 각 에이전트 발언을 모아 리스트로 저장
+            if utterances:  # 아무 발언도 없으면 스킵
+                cocoa_selector = Agent( # COCOA 평가를 수행할 에이전트 인스턴스 생성
+                    instruction="You are a rigorous evaluator who identifies crucial utterances.",
+                    role="cocoa-evaluator", # 내부 표기용 역할 이름
+                    model_info=model
+                )
+                
+                cocoa_prompt = make_cocoa_prompt(question, n, utterances, top_k=3) # 질문, 라운드 인덱스, 발언 목록을 넣어 COCOA용 프롬프트 생성
+                cocoa_raw = cocoa_selector.chat(cocoa_prompt) # LLM에 프롬프트를 보내어 중요 발언 Top-K json 결과 수신
+                api_calls += 1 # LLM 호출 횟수 카운트 +1
 
-            cocoa_prompt = make_cocoa_prompt(question, n, utterances, top_k=3)
-            cocoa_raw = cocoa_selector.chat(cocoa_prompt)
-            api_calls += 1
+                cocoa_top = parse_cocoa_result(cocoa_raw, utterances, top_k=3) # 원시 응답에서 json을 안전하게 파싱(실패 시 폶백)하여 Top-K 리스트 생성
+                if round_name not in round_top_utterances:
+                    round_top_utterances[round_name] = []
+                round_top_utterances[round_name].extend(cocoa_top)
 
-            cocoa_top = parse_cocoa_result(cocoa_raw, utterances, top_k=3)
-            cocoa_top_by_round[round_name] = cocoa_top
+                # 점수 누적(라운드별 중요 발언자 보상)
+                for item in cocoa_top: # COCOA가 뽑은 각 항목에 대해
+                    idx = int(item.get("agent_index", 0)) # 에이전트 인덱스(1-based)를 정수로 취득
+                    sc = float(item.get("score", 1.0)) # 중요도 점수(0~1)를 실수로 취득
+                    if idx in total_cocoa_scores: # 누적 점수 딕셔너리에 키가 존재할 시
+                        total_cocoa_scores[idx] += sc # 해당 에이전트의 누적 점수에 가산
 
-            # 점수 누적(라운드별 중요 발언자 보상)
-            for item in cocoa_top:
-                idx = int(item.get("agent_index", 0))
-                sc = float(item.get("score", 1.0))
-                if idx in cocoa_scores:
-                    cocoa_scores[idx] += sc
-
-            # (선택) 콘솔 로그로 보여주기
-            print(f"[COCOA] {round_name} top picks:", cocoa_top)
+                print(f"[COCOA] {round_name} top picks:", cocoa_top) # 현재 라운드에서 선정된 중요 발언 Top-K를 콘솔에 출력            
         
-        metrics = collect_metrics(start_time, api_calls, agent_count, opinion_exchanges)
-        metrics.update({
-            "cocoa_scores": cocoa_scores,               # {agent_index: 누적 점수}
-            "cocoa_top_by_round": cocoa_top_by_round,   # "Round n": [{agent_index, agent_role, score, reason}, ...]
-        })
+        # 라운드별 점수 합계 저장
+        round_items = round_top_utterances.get(round_name, [])
+        round_scores = summarize_round_scores(round_items, num_agents)
+        metrics.setdefault("round_cocoa_scores", {})[round_name] = round_scores
+        
+        ranked = sorted(round_scores.items(), key=lambda x: x[1], reverse=True)
+        top3 = [{
+                "agent_index": idx,
+                "agent_role": medical_agents[idx-1].role,
+                "score": score}
+            for idx, score in ranked[:3]
+        ]
+        metrics.setdefault("round_top3_agents", {})[round_name] = top3
 
-        if num_yes == 0:
-            break
-
-        tmp_final_answer = {}
+        round_final_answers = {}
         for i, agent in enumerate(medical_agents):
             response = agent.chat(
                 "Now that you've interacted with other medical experts, remind your expertise and the comments from other experts and make your final answer to the given question:\n"
                 f"{question}\nAnswer: "
             )
             api_calls += 1
-            tmp_final_answer[agent.role] = response
+            round_final_answers[agent.role] = response
 
-        round_answers[round_name] = tmp_final_answer
-        final_answer = tmp_final_answer
+        round_answers[round_name] = round_final_answers
+        final_answer = round_final_answers
 
     print('\nInteraction Log')
     myTable = PrettyTable([''] + [f"Agent {i+1} ({agent_emoji[i]})" for i in range(len(medical_agents))])
@@ -858,6 +881,10 @@ def process_intermediate_query(question, examplers, model, args):
                         opinion_exchanges += 1
                         
     metrics = collect_metrics(start_time, api_calls, agent_count, opinion_exchanges)
+    metrics.update({
+        "total_cocoa_scores": total_cocoa_scores,
+        "round_top_utterances": round_top_utterances,
+    })
     
     return {
         "final_decision": final_decision,

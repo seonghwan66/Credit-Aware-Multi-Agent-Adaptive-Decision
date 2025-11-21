@@ -1,0 +1,24 @@
+[
+    {
+        "question": "A junior orthopaedic surgery resident is completing a carpal tunnel repair with the department chairman as the attending physician. During the case, the resident inadvertently cuts a flexor tendon. The tendon is repaired without complication. The attending tells the resident that the patient will do fine, and there is no need to report this minor complication that will not harm the patient, as he does not want to make the patient worry unnecessarily. He tells the resident to leave this complication out of the operative report. Which of the following is the correct next action for the resident to take? Options: (E) Refuse to dictate the operative report (C) Tell the attending that he cannot fail to disclose this mistake (D) Report the physician to the ethics committee (A) Disclose the error to the patient but leave it out of the operative report (B) Disclose the error to the patient and put it in the operative report",
+        "label": "C",
+        "answer": "Tell the attending that he cannot fail to disclose this mistake",
+        "options": {
+            "A": "Disclose the error to the patient but leave it out of the operative report",
+            "B": "Disclose the error to the patient and put it in the operative report",
+            "C": "Tell the attending that he cannot fail to disclose this mistake",
+            "D": "Report the physician to the ethics committee",
+            "E": "Refuse to dictate the operative report"
+        },
+        "response": {
+            "majority": {
+                "0.0": "Based on the opinions provided by the various medical experts, the majority consensus is as follows:\n\n- **Orthopedic Surgeon**: (B) Disclose the error to the patient and put it in the operative report\n- **General Surgeon**: (B) Disclose the error to the patient and put it in the operative report\n- **Medical Ethicist**: (B) Disclose the error to the patient and put it in the operative report\n- **Legal Counsel**: (B) Disclose the error to the patient and put it in the operative report\n- **Patient Rights Advocate**: (B) Disclose the error to the patient and put it in the operative report\n\nAll five experts unanimously agree on option (B).\n\nFinal Decision:\nAnswer: (B) Disclose the error to the patient and put it in the operative report."
+            }
+        },
+        "difficulty": "intermediate",
+        "api_calls": 72,
+        "convergence_time_s": 176.0979460890012,
+        "agent_count": 5,
+        "opinion_exchanges": 7
+    }
+]

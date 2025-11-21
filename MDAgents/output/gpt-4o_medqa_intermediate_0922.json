@@ -1,0 +1,112 @@
+[
+    {
+        "question": "A junior orthopaedic surgery resident is completing a carpal tunnel repair with the department chairman as the attending physician. During the case, the resident inadvertently cuts a flexor tendon. The tendon is repaired without complication. The attending tells the resident that the patient will do fine, and there is no need to report this minor complication that will not harm the patient, as he does not want to make the patient worry unnecessarily. He tells the resident to leave this complication out of the operative report. Which of the following is the correct next action for the resident to take? Options: (C) Tell the attending that he cannot fail to disclose this mistake (B) Disclose the error to the patient and put it in the operative report (D) Report the physician to the ethics committee (A) Disclose the error to the patient but leave it out of the operative report (E) Refuse to dictate the operative report",
+        "label": "C",
+        "answer": "Tell the attending that he cannot fail to disclose this mistake",
+        "options": {
+            "A": "Disclose the error to the patient but leave it out of the operative report",
+            "B": "Disclose the error to the patient and put it in the operative report",
+            "C": "Tell the attending that he cannot fail to disclose this mistake",
+            "D": "Report the physician to the ethics committee",
+            "E": "Refuse to dictate the operative report"
+        },
+        "response": {
+            "majority": {
+                "0.0": "After reviewing the opinions of the various medical experts, the majority consensus is clear. The orthopedic surgeon, legal medical consultant, patient advocate, and hospital compliance officer all support the action of telling the attending physician that he cannot fail to disclose the mistake. The ethicist, while emphasizing the importance of disclosure, ultimately aligns with the majority in terms of prioritizing ethical obligations.\n\nThe majority opinion is as follows:\n- **Orthopedic Surgeon**: (C)\n- **Legal Medical Consultant**: (C)\n- **Patient Advocate**: (C)\n- **Hospital Compliance Officer**: (C)\n- **Ethicist**: (B) (but emphasizes ethical obligations)\n\nGiven that four out of five experts support option (C) and the ethical considerations highlighted by the ethicist align with the majority's emphasis on transparency, the final decision is:\n\nAnswer: (C) Tell the attending that he cannot fail to disclose this mistake."
+            }
+        },
+        "difficulty": "intermediate",
+        "api_calls": 81,
+        "convergence_time_s": 161.06812181699934,
+        "agent_count": 5,
+        "opinion_exchanges": 11
+    },
+    {
+        "question": "A 67-year-old man with transitional cell carcinoma of the bladder comes to the physician because of a 2-day history of ringing sensation in his ear. He received this first course of neoadjuvant chemotherapy 1 week ago. Pure tone audiometry shows a sensorineural hearing loss of 45 dB. The expected beneficial effect of the drug that caused this patient's symptoms is most likely due to which of the following actions? Options: (D) Generation of free radicals (B) Inhibition of proteasome (E) Cross-linking of DNA (C) Hyperstabilization of microtubules (A) Inhibition of thymidine synthesis",
+        "label": "E",
+        "answer": "Cross-linking of DNA",
+        "options": {
+            "A": "Inhibition of thymidine synthesis",
+            "B": "Inhibition of proteasome",
+            "C": "Hyperstabilization of microtubules",
+            "D": "Generation of free radicals",
+            "E": "Cross-linking of DNA"
+        },
+        "response": {
+            "majority": {
+                "0.0": "Answer: (E) Cross-linking of DNA\n\nThe majority of medical experts, including the oncologist, otolaryngologist, clinical pharmacologist, clinical pathologist, and nephrologist, unanimously agree that the expected beneficial effect of the chemotherapy agent used in this patient with transitional cell carcinoma of the bladder is primarily due to its mechanism of cross-linking DNA. This consensus is supported by the understanding that agents like cisplatin, commonly used in this context, act through this mechanism, leading to the inhibition of cancer cell proliferation and explaining the observed side effects, such as sensorineural hearing loss."
+            }
+        },
+        "difficulty": "intermediate",
+        "api_calls": 71,
+        "convergence_time_s": 142.2953943900029,
+        "agent_count": 5,
+        "opinion_exchanges": 6
+    },
+    {
+        "question": "Two weeks after undergoing an emergency cardiac catherization with stenting for unstable angina pectoris, a 61-year-old man has decreased urinary output and malaise. He has type 2 diabetes mellitus and osteoarthritis of the hips. Prior to admission, his medications were insulin and naproxen. He was also started on aspirin, clopidogrel, and metoprolol after the coronary intervention. His temperature is 38\u00b0C (100.4\u00b0F), pulse is 93/min, and blood pressure is 125/85 mm Hg. Examination shows mottled, reticulated purplish discoloration of the feet. Laboratory studies show:\nHemoglobin count 14 g/dL\nLeukocyte count 16,400/mm3\nSegmented neutrophils 56%\nEosinophils 11%\nLymphocytes 31%\nMonocytes 2%\nPlatelet count 260,000/mm3\nErythrocyte sedimentation rate 68 mm/h\nSerum\nUrea nitrogen 25 mg/dL\nCreatinine 4.2 mg/dL\nRenal biopsy shows intravascular spindle-shaped vacuoles. Which of the following is the most likely cause of this patient's symptoms?\" Options: (D) Eosinophilic granulomatosis with polyangiitis (E) Polyarteritis nodosa (B) Allergic interstitial nephritis (C) Cholesterol embolization (A) Renal papillary necrosis",
+        "label": "C",
+        "answer": "Cholesterol embolization",
+        "options": {
+            "A": "Renal papillary necrosis",
+            "B": "Allergic interstitial nephritis",
+            "C": "Cholesterol embolization",
+            "D": "Eosinophilic granulomatosis with polyangiitis",
+            "E": "Polyarteritis nodosa"
+        },
+        "response": {
+            "majority": {
+                "0.0": "To determine the most likely cause of this patient's symptoms based on the provided information, let's review the opinions of the agents regarding the options:\n\n1. **Eosinophilic granulomatosis with polyangiitis (D)**: This condition typically presents with asthma, eosinophilia, and systemic vasculitis. While the patient has eosinophilia, the clinical picture does not strongly align with this diagnosis.\n\n2. **Polyarteritis nodosa (E)**: This is a systemic vasculitis that can affect the kidneys, but it usually presents with more systemic symptoms and does not typically show the specific renal biopsy findings described.\n\n3. **Allergic interstitial nephritis (B)**: This condition is often associated with drug exposure and presents with renal impairment and eosinophilia. However, the renal biopsy findings do not support this diagnosis.\n\n4. **Cholesterol embolization (C)**: This condition can occur after procedures like cardiac catheterization and is characterized by skin findings (such as mottled discoloration), renal impairment, and the presence of vacuoles in renal biopsy. The patient's recent cardiac intervention and the specific biopsy findings strongly suggest this diagnosis.\n\n5. **Renal papillary necrosis (A)**: This condition can be associated with diabetes and NSAID use, but it does not explain the specific biopsy findings or the systemic symptoms.\n\nAfter reviewing the opinions, the majority of the evidence points towards **Cholesterol embolization (C)** as the most likely cause of this patient's symptoms.\n\nFinal Answer: C) Cholesterol embolization"
+            }
+        },
+        "difficulty": "intermediate",
+        "api_calls": 26,
+        "convergence_time_s": 61.44870943200294,
+        "agent_count": 5,
+        "opinion_exchanges": 0
+    },
+    {
+        "question": "A 39-year-old woman is brought to the emergency department because of fevers, chills, and left lower quadrant pain. Her temperature is 39.1\u00b0C (102.3\u00b0F), pulse is 126/min, respirations are 28/min, and blood pressure is 80/50 mm Hg. There is blood oozing around the site of a peripheral intravenous line. Pelvic examination shows mucopurulent discharge from the cervical os and left adnexal tenderness. Laboratory studies show:\nPlatelet count 14,200/mm3\nFibrinogen 83 mg/mL (N = 200\u2013430 mg/dL)\nD-dimer 965 ng/mL (N < 500 ng/mL)\nWhen phenol is applied to a sample of the patient's blood at 90\u00b0C, a phosphorylated N-acetylglucosamine dimer with 6 fatty acids attached to a polysaccharide side chain is identified. A blood culture is most likely to show which of the following?\" Options: (B) Encapsulated, gram-negative coccobacilli forming grey-colored colonies on charcoal blood agar (D) Lactose-fermenting, gram-negative rods forming pink colonies on MacConkey agar (E) Gamma-hemolytic, gram-positive cocci forming green colonies on vancomycin agar (A) Coagulase-positive, gram-positive cocci forming mauve-colored colonies on methicillin-containing agar (C) Spore-forming, gram-positive bacilli forming yellow colonies on casein agar",
+        "label": "D",
+        "answer": "Lactose-fermenting, gram-negative rods forming pink colonies on MacConkey agar",
+        "options": {
+            "A": "Coagulase-positive, gram-positive cocci forming mauve-colored colonies on methicillin-containing agar",
+            "B": "Encapsulated, gram-negative coccobacilli forming grey-colored colonies on charcoal blood agar",
+            "C": "Spore-forming, gram-positive bacilli forming yellow colonies on casein agar",
+            "D": "Lactose-fermenting, gram-negative rods forming pink colonies on MacConkey agar",
+            "E": "Gamma-hemolytic, gram-positive cocci forming green colonies on vancomycin agar"
+        },
+        "response": {
+            "majority": {
+                "0.0": "To determine the final answer based on the majority vote from the medical experts, we will summarize their opinions:\n\n1. **Hematologist**: (B) Encapsulated, gram-negative coccobacilli forming grey-colored colonies on charcoal blood agar\n2. **Infectious Disease Specialist**: (B) Encapsulated, gram-negative coccobacilli forming grey-colored colonies on charcoal blood agar\n3. **Microbiologist**: (B) Encapsulated, gram-negative coccobacilli forming grey-colored colonies on charcoal blood agar\n4. **Obstetrician/Gynecologist**: (B) Encapsulated, gram-negative coccobacilli forming grey-colored colonies on charcoal blood agar\n5. **Clinical Pathologist**: (B) Encapsulated, gram-negative coccobacilli forming grey-colored colonies on charcoal blood agar\n\nAll five experts unanimously agree on option (B).\n\nFinal Answer: (B) Encapsulated, gram-negative coccobacilli forming grey-colored colonies on charcoal blood agar."
+            }
+        },
+        "difficulty": "intermediate",
+        "api_calls": 64,
+        "convergence_time_s": 133.22801160900053,
+        "agent_count": 5,
+        "opinion_exchanges": 2
+    },
+    {
+        "question": "A 35-year-old man comes to the physician because of itchy, watery eyes for the past week. He has also been sneezing multiple times a day during this period. He had a similar episode 1 year ago around springtime. He has iron deficiency anemia and ankylosing spondylitis. Current medications include ferrous sulfate, artificial tear drops, and indomethacin. He works as an elementary school teacher. His vital signs are within normal limits. Visual acuity is 20/20 without correction. Physical examination shows bilateral conjunctival injection with watery discharge. The pupils are 3 mm, equal, and reactive to light. Examination of the anterior chamber of the eye is unremarkable. Which of the following is the most appropriate treatment? Options: (B) Ketotifen eye drops (A) Erythromycin ointment (D) Fluorometholone eye drops (C) Warm compresses (E) Latanoprost eye drops",
+        "label": "B",
+        "answer": "Ketotifen eye drops",
+        "options": {
+            "A": "Erythromycin ointment",
+            "B": "Ketotifen eye drops",
+            "C": "Warm compresses",
+            "D": "Fluorometholone eye drops",
+            "E": "Latanoprost eye drops"
+        },
+        "response": {
+            "majority": {
+                "0.0": "To determine the most appropriate treatment for the patient described, let's review the opinions of the agents regarding the options provided:\n\n1. **Agent 1**: Suggests (B) Ketotifen eye drops, as they are an antihistamine that can help relieve allergic conjunctivitis symptoms.\n2. **Agent 2**: Also recommends (B) Ketotifen eye drops for the same reasons related to allergy symptoms.\n3. **Agent 3**: Proposes (C) Warm compresses, arguing that they can provide symptomatic relief for conjunctival irritation.\n4. **Agent 4**: Supports (B) Ketotifen eye drops, emphasizing their effectiveness in treating allergic conjunctivitis.\n5. **Agent 5**: Suggests (D) Fluorometholone eye drops, indicating that they may help reduce inflammation in allergic conjunctivitis.\n\nNow, let's tally the votes:\n- (B) Ketotifen eye drops: 3 votes\n- (C) Warm compresses: 1 vote\n- (D) Fluorometholone eye drops: 1 vote\n- (A) Erythromycin ointment: 0 votes\n- (E) Latanoprost eye drops: 0 votes\n\nThe majority opinion is in favor of (B) Ketotifen eye drops.\n\nFinal Answer: B) Ketotifen eye drops"
+            }
+        },
+        "difficulty": "intermediate",
+        "api_calls": 26,
+        "convergence_time_s": 74.12425512399932,
+        "agent_count": 5,
+        "opinion_exchanges": 0
+    }
+]

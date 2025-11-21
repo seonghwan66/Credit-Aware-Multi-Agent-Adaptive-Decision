@@ -106,11 +106,11 @@ for no, sample in enumerate(tqdm(test_qa)):  # 진행률 표시와 함께 샘플
         outdir = os.path.join(os.getcwd(), "output")
         os.makedirs(outdir, exist_ok=True)
 
-        with open(os.path.join(outdir, f"{args.model}_{args.dataset}_{args.difficulty}_0918.json"), "w") as f:
+        with open(os.path.join(outdir, f"{args.model}_{args.dataset}_{args.difficulty}_0924.json"), "w") as f:
             json.dump(results, f, indent=4)
 
         if skipped:
-            with open(os.path.join(outdir, f"{args.model}_{args.dataset}_{args.difficulty}_skipped_0918.json"), "w") as f:
+            with open(os.path.join(outdir, f"{args.model}_{args.dataset}_{args.difficulty}_skipped_0924.json"), "w") as f:
                 json.dump(skipped, f, indent=4)
     
         continue
@@ -130,13 +130,13 @@ for no, sample in enumerate(tqdm(test_qa)):  # 진행률 표시와 함께 샘플
 # Save results
 path = os.path.join(os.getcwd(), 'output')  # 현재 작업 디렉토리 아래 output 경로 생성
 
-with open(f'output/{args.model}_{args.dataset}_{args.difficulty}_0912.json', 'w') as file:  # 결과 파일 경로/이름 구성 후 쓰기 모드로 오픈
+with open(f'output/{args.model}_{args.dataset}_{args.difficulty}_0924.json', 'w') as file:  # 결과 파일 경로/이름 구성 후 쓰기 모드로 오픈
     json.dump(results, file, indent=4)  # results를 사람이 읽기 좋은 들여쓰기로 JSON 저장
 
 # Skip results
 if skipped:
     with open(
-        f'output/{args.model}_{args.dataset}_{args.difficulty}_skipped_0912.json', 'w'
+        f'output/{args.model}_{args.dataset}_{args.difficulty}_skipped_0924.json', 'w'
     ) as f:
         json.dump(skipped, f, indent = 4)
         
